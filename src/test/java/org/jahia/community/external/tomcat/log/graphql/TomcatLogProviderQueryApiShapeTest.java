@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -58,7 +59,7 @@ class TomcatLogProviderQueryApiShapeTest {
     void logTail_hasNoCallerControlledPathParameter() {
         List<Method> tailMethods = Arrays.stream(TomcatLogProviderQuery.class.getMethods())
                 .filter(m -> "logTail".equals(m.getName()))
-                .toList();
+                .collect(Collectors.toList());
 
         assertThat(tailMethods)
                 .as("exactly one logTail method")
