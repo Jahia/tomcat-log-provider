@@ -68,6 +68,8 @@ yarn build
 yarn lint
 ```
 
+- Frontend: Vite with `@jahia/vite-federation-plugin` (`vite.config.js`), Yarn 4 through Corepack (`packageManager` in `package.json`)
+
 ## Tests (Cypress Docker)
 
 ```bash

@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button, Loader, Typography} from '@jahia/moonstone';
-import styles from './TomcatLogProvider.scss';
+import styles from './TomcatLogProvider.module.scss';
 import {GET_SETTINGS, SAVE_SETTINGS} from './TomcatLogProvider.gql';
 
 const buildJContentUrl = jcrPath => {
