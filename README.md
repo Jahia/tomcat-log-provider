@@ -4,7 +4,8 @@ A Jahia community module (not officially supported by Jahia) that mounts the Tom
 
 ## Requirements
 
-- Jahia 8.2.1 or later
+- Jahia 8.2.3.11 or later
+- app-shell 4.1 or later
 - `external-provider` module
 - `graphql-dxm-provider` module
 

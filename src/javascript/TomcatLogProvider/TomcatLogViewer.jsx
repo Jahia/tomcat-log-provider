@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import styles from './TomcatLogProvider.scss';
+import styles from './TomcatLogProvider.module.scss';
 import {GET_LOG_TAIL} from './TomcatLogProvider.gql';
 
 export const TomcatLogViewer = () => {
