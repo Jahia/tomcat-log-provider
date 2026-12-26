@@ -1,6 +1,6 @@
 import {registry} from '@jahia/ui-extender';
 import React from 'react';
-import {Text} from '@jahia/moonstone';
+import {Setting, Text, Visibility} from '@jahia/moonstone';
 import TomcatLogProviderAdmin from './TomcatLogProvider';
 import TomcatLogViewer from './TomcatLogViewer';
 
@@ -16,6 +16,7 @@ export default () => {
     registry.add('adminRoute', 'tomcatLogProvider', {
         targets: ['administration-server-tomcatLog:1'],
         requiredPermission: 'tomcatLogProviderAdmin',
+        icon: <Setting/>,
         label: 'tomcat-log-provider:label.conf_menu_entry',
         isSelectable: true,
         render: () => React.createElement(TomcatLogProviderAdmin)
@@ -23,6 +24,7 @@ export default () => {
     registry.add('adminRoute', 'tomcatLogViewer', {
         targets: ['administration-server-tomcatLog:2'],
         requiredPermission: 'tomcatLogProviderAdmin',
+        icon: <Visibility/>,
         label: 'tomcat-log-provider:label.logViewer_menu_entry',
         isSelectable: true,
         render: () => React.createElement(TomcatLogViewer)
