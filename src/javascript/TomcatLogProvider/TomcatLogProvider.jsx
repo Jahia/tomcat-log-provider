@@ -110,7 +110,9 @@ export const TomcatLogProviderAdmin = () => {
             )}
 
             <Paper className={styles.tlp_card}>
-                <Typography className={styles.tlp_description}>{t('label.description')}</Typography>
+                <div className={styles.tlp_description}>
+                    <Typography>{t('label.description')}</Typography>
+                </div>
 
                 <div className={styles.tlp_form}>
                     {/* Read-only field: use dl/dt/dd for label/value association without htmlFor */}
