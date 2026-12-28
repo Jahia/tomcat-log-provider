@@ -3,7 +3,7 @@
     "conf_menu_entry": "Configuration",
     "main_menu_entry": "Tomcat Log Provider",
     "logViewer_menu_entry": "Live log viewer",
-    "title": "Tomcat Log Provider",
+    "title": "Tomcat Log Provider – Configuration",
     "description": "Configure the JCR mount point that exposes Tomcat log files in the document manager.",
     "loading": "Loading, please wait.",
     "logPath": "Tomcat log directory",
@@ -15,6 +15,7 @@
     "opensInNewTab": "(opens in new tab)",
     "saveSuccess": "Settings saved. The provider will remount at the new path.",
     "saveError": "An error occurred while saving the settings.",
+    "logViewerTitle": "Tomcat Log Provider – Live log viewer",
     "logViewer": "Live tail — jahia.log",
     "logViewerPaused": "Auto-scroll paused — scroll to bottom to resume"
   }
