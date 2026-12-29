@@ -17,35 +17,27 @@
     padding: 3rem;
 }
 
-.tlp_container {
-    padding: 1.5rem 2rem;
-    max-width: 90%;
+/* The wrapper of LayoutContent wraps its flex column, so the content takes the width of the page. */
+.tlp_layout {
+    flex-wrap: nowrap;
+    width: 100%;
 }
 
-.tlp_formSection {
-    max-width: 90%;
-}
-
-.tlp_header {
-    margin-bottom: 0.5rem;
-
-    h2 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin: 0;
-    }
+/* The white card that holds the content of the page, on the grey background of the administration. */
+.tlp_card {
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .tlp_description {
-    margin-bottom: 1.75rem;
-    color: #666;
+    margin-bottom: var(--moon-spacing-large);
 }
 
 .tlp_form {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    margin-bottom: 1.75rem;
+    max-width: 700px;
 }
 
 .tlp_fieldGroup {
@@ -64,16 +56,12 @@
     margin: 0;
 }
 
-.tlp_input {
-    width: 90%;
-    padding: 6px 10px;
-    /* #767676 on white = 4.54:1 — SC 1.4.11 */
-    border: 1px solid #767676;
-    border-radius: 4px;
-    font-size: 0.875rem;
+/* The doubled class outranks the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */
+.tlp_input.tlp_input {
+    border-color: #767676;
 
-    &:focus-visible {
-        /* 2px outline — SC 2.4.7 Focus Visible */
+    /* Moonstone draws a pale focus outline (1.74:1 on white) with a rule of high specificity: the repeated pseudo-class outranks it. */
+    &:focus-within:focus-within {
         outline: 2px solid #0077cc;
         outline-offset: 2px;
         border-color: #0077cc;
@@ -89,7 +77,7 @@
     border: 1px solid #767676;
     border-radius: 4px;
     padding: 6px 10px;
-    width: 90%;
+    width: 100%;
     box-sizing: border-box;
     display: block;
     /* Reset dd default margin */
@@ -105,21 +93,8 @@
     margin: 0;
 }
 
-.tlp_actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: flex-start;
-}
-
-.tlp_buttons {
-    display: flex;
-    flex-direction: row;
-    gap: 0.75rem;
-    align-items: center;
-}
-
 .tlp_alert {
+    margin-bottom: var(--moon-spacing-medium);
     padding: 10px 14px;
     border-radius: 4px;
     font-size: 0.875rem;
@@ -147,6 +122,14 @@
     flex-shrink: 0;
 }
 
+/* The terminal takes the height that the header of the page leaves. */
+.tlp_logCard {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 320px;
+}
+
 .tlp_logHeader {
     display: flex;
     align-items: center;
@@ -170,8 +153,9 @@
     line-height: 1.5;
     padding: 12px 16px;
     border-radius: 4px;
-    width: 90%;
-    height: 400px;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     overflow-x: auto;
     box-sizing: border-box;
@@ -185,8 +169,4 @@
 .tlp_logLine {
     white-space: pre;
     min-height: 1em;
-}
-
-.tlp_logTerminal--fullPage {
-    height: calc(100vh - 160px);
 }

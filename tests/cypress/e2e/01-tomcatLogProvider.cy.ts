@@ -141,7 +141,7 @@ describe('Tomcat Log Provider', () => {
         it('shows the admin panel title', () => {
             cy.login();
             cy.visit(configPath);
-            cy.contains('Tomcat Log Provider').should('be.visible');
+            cy.contains('h1', 'Tomcat Log Provider – Configuration').should('be.visible');
         });
 
         it('shows the mount path input field', () => {
@@ -228,6 +228,12 @@ describe('Tomcat Log Provider', () => {
     // ─── Admin UI — Log Viewer ────────────────────────────────────────────────────
 
     describe('Admin UI — Log Viewer', () => {
+        it('shows the page title', () => {
+            cy.login();
+            cy.visit(logViewerPath);
+            cy.contains('h1', 'Tomcat Log Provider – Live log viewer', {timeout: 10000}).should('be.visible');
+        });
+
         it('shows the live tail label', () => {
             cy.login();
             cy.visit(logViewerPath);

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, Loader, Typography} from '@jahia/moonstone';
+import {Button, Header, Input, LayoutContent, Loader, Paper, Typography} from '@jahia/moonstone';
 import styles from './TomcatLogProvider.module.scss';
 import {GET_SETTINGS, SAVE_SETTINGS} from './TomcatLogProvider.gql';
 
@@ -54,26 +54,62 @@ export const TomcatLogProviderAdmin = () => {
     const saveSuccessMsg = saveStatus === 'success' ? t('label.saveSuccess') : '';
     const saveErrorMsg = saveStatus === 'error' ? t('label.saveError') : '';
 
+    const header = (
+        <Header
+            title={t('label.title')}
+            mainActions={
+                <>
+                    <Button
+                        type="button"
+                        size="big"
+                        variant="ghost"
+                        label={t('label.browseInJContent')}
+                        isDisabled={!jContentUrl}
+                        aria-describedby="tlp-browse-newtab-hint"
+                        onClick={() => window.open(jContentUrl, '_blank')}
+                    />
+                    <Button
+                        type="button"
+                        size="big"
+                        label={t('label.save')}
+                        isDisabled={loading || saving || !mountPath.trim()}
+                        onClick={handleSave}
+                    />
+                </>
+            }
+        />
+    );
+
     if (loading) {
         return (
-            <div className={styles.tlp_loading} role="status" aria-live="polite">
-                <span className={styles.tlp_sr_only}>{t('label.loading')}</span>
-                <Loader size="big" aria-hidden="true"/>
-            </div>
+            <LayoutContent hasPadding className={styles.tlp_layout} header={header}>
+                <div className={styles.tlp_loading} role="status" aria-live="polite">
+                    <span className={styles.tlp_sr_only}>{t('label.loading')}</span>
+                    <Loader size="big" aria-hidden="true"/>
+                </div>
+            </LayoutContent>
         );
     }
 
     return (
-        <div className={styles.tlp_container}>
+        <LayoutContent hasPadding className={styles.tlp_layout} header={header}>
             {/* Two fixed-role live regions — always in DOM so AT registers them before status changes */}
             <div role="status" aria-live="polite" aria-atomic="true" className={styles.tlp_sr_only}>{saveSuccessMsg}</div>
             <div role="alert" aria-live="assertive" aria-atomic="true" className={styles.tlp_sr_only}>{saveErrorMsg}</div>
+            <span id="tlp-browse-newtab-hint" className={styles.tlp_sr_only}>{t('label.opensInNewTab')}</span>
 
-            <div className={styles.tlp_formSection}>
-                <div className={styles.tlp_header}>
-                    <h2>{t('label.title')}</h2>
+            {saveStatus === 'success' && (
+                <div aria-hidden="true" className={`${styles.tlp_alert} ${styles['tlp_alert--success']}`}>
+                    <span className={styles.tlp_alertIcon}>✓</span> {t('label.saveSuccess')}
                 </div>
+            )}
+            {saveStatus === 'error' && (
+                <div aria-hidden="true" className={`${styles.tlp_alert} ${styles['tlp_alert--error']}`}>
+                    <span className={styles.tlp_alertIcon}>✕</span> {t('label.saveError')}
+                </div>
+            )}
 
+            <Paper className={styles.tlp_card}>
                 <div className={styles.tlp_description}>
                     <Typography>{t('label.description')}</Typography>
                 </div>
@@ -90,12 +126,13 @@ export const TomcatLogProviderAdmin = () => {
                         <label className={styles.tlp_label} htmlFor="tlp-mount-path">
                             {t('label.mountPath')}
                         </label>
-                        <input
+                        <Input
+                            required
                             type="text"
+                            size="big"
                             id="tlp-mount-path"
                             className={styles.tlp_input}
                             value={mountPath}
-                            required
                             aria-required="true"
                             aria-invalid={saveStatus === 'error' ? 'true' : undefined}
                             aria-describedby="tlp-mount-hint tlp-mount-error"
@@ -114,39 +151,8 @@ export const TomcatLogProviderAdmin = () => {
                         <span id="tlp-mount-error" className={styles.tlp_sr_only}>{saveErrorMsg}</span>
                     </div>
                 </div>
-
-                <div className={styles.tlp_actions}>
-                    {saveStatus === 'success' && (
-                        <div aria-hidden="true" className={`${styles.tlp_alert} ${styles['tlp_alert--success']}`}>
-                            <span className={styles.tlp_alertIcon}>✓</span> {t('label.saveSuccess')}
-                        </div>
-                    )}
-                    {saveStatus === 'error' && (
-                        <div aria-hidden="true" className={`${styles.tlp_alert} ${styles['tlp_alert--error']}`}>
-                            <span className={styles.tlp_alertIcon}>✕</span> {t('label.saveError')}
-                        </div>
-                    )}
-                    <div className={styles.tlp_buttons}>
-                        <Button
-                            label={t('label.save')}
-                            variant="primary"
-                            type="button"
-                            isDisabled={saving || !mountPath.trim()}
-                            onClick={handleSave}
-                        />
-                        <Button
-                            label={t('label.browseInJContent')}
-                            variant="secondary"
-                            type="button"
-                            isDisabled={!jContentUrl}
-                            aria-describedby="tlp-browse-newtab-hint"
-                            onClick={() => window.open(jContentUrl, '_blank')}
-                        />
-                        <span id="tlp-browse-newtab-hint" className={styles.tlp_sr_only}>{t('label.opensInNewTab')}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+            </Paper>
+        </LayoutContent>
     );
 };
 
